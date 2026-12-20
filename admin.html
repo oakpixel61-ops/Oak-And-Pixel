@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5ef">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Studio inbox — Oak &amp; Pixel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root { --paper: #f6f5ef; --ink: #17241d; --muted: #647168; --green: #164b38; --line: rgba(23,36,29,.13); --sans: "DM Sans", sans-serif; --display: "Manrope", sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+      button, input { font: inherit; }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(940px, calc(100% - 40px)); margin: auto; }
+      header { border-bottom: 1px solid var(--line); }
+      .nav { min-height: 72px; display: flex; justify-content: space-between; align-items: center; }
+      .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 16px; font-weight: 800; letter-spacing: -.05em; }
+      .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: var(--green); color: #d6ef77; }
+      .back-link, .eyebrow { color: var(--muted); font-size: 11px; font-weight: 600; }
+      main { padding-block: 70px 100px; }
+      .eyebrow { text-transform: uppercase; letter-spacing: .12em; }
+      h1 { margin: 11px 0 10px; font-family: var(--display); font-size: clamp(36px, 7vw, 55px); letter-spacing: -.07em; }
+      .intro { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+      .panel { margin-top: 30px; padding: 25px; border: 1px solid var(--line); border-radius: 13px; background: #fffefa; }
+      .login-form { max-width: 430px; }
+      .login-form label { display: grid; gap: 8px; font-size: 12px; font-weight: 600; }
+      .login-form input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+      .button { min-height: 43px; margin-top: 16px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--green); color: white; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .button:disabled { opacity: .6; cursor: wait; }
+      .notice { min-height: 20px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+      .notice.error { color: #a33628; }
+      .inbox-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 36px; }
+      .inbox-head h2 { margin: 0; font-family: var(--display); font-size: 22px; letter-spacing: -.05em; }
+      .inbox-actions { display: flex; gap: 9px; }
+      .inbox-actions .button { margin: 0; }
+      .button.secondary { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+      .inquiry-list { display: grid; gap: 12px; margin-top: 18px; }
+      .inquiry { padding: 20px; border: 1px solid var(--line); border-radius: 11px; background: #fffefa; }
+      .inquiry-top { display: flex; justify-content: space-between; align-items: start; gap: 15px; }
+      .inquiry h3 { margin: 0; font-family: var(--display); font-size: 16px; }
+      .inquiry-meta, .inquiry-date { margin-top: 5px; color: var(--muted); font-size: 11px; }
+      .inquiry a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+      .inquiry-message { margin: 17px 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #39483e; font-size: 13px; line-height: 1.75; }
+      .inquiry-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .inquiry-bottom label { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; }
+      .inquiry-bottom select { min-height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); font: inherit; }
+      .inquiry-bottom button { min-height: 34px; margin: 0; }
+      .empty-state { padding: 28px; border: 1px dashed var(--line); border-radius: 11px; color: var(--muted); text-align: center; font-size: 13px; }
+      [hidden] { display: none !important; }
+      @media (max-width: 540px) { main { padding-top: 48px; } .panel { padding: 19px; } .inbox-head, .inquiry-top, .inquiry-bottom { align-items: flex-start; flex-direction: column; } .inquiry-bottom { align-items: stretch; } .inquiry-bottom label { justify-content: space-between; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="nav shell" aria-label="Studio">
+        <a class="brand" href="./"><span class="brand-mark">o.</span> oak &amp; pixel</a>
+        <a class="back-link" href="./">← Back to website</a>
+      </nav>
+    </header>
+    <main class="shell">
+      <div class="eyebrow">Private studio area</div>
+      <h1>Your inquiry inbox.</h1>
+      <p class="intro">Sign in to review messages sent through the Oak &amp; Pixel contact form.</p>
+
+      <section class="panel" id="login-panel" aria-labelledby="login-heading">
+        <form class="login-form" id="login-form">
+          <label id="login-heading" for="admin-password">Admin password
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button" type="submit">Sign in</button>
+          <p class="notice" id="login-notice" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="inbox" hidden aria-labelledby="inbox-heading">
+        <div class="inbox-head">
+          <h2 id="inbox-heading">Recent inquiries <span id="inquiry-count"></span></h2>
+          <div class="inbox-actions">
+            <button class="button secondary" id="refresh-inbox" type="button">Refresh</button>
+            <button class="button secondary" id="sign-out" type="button">Sign out</button>
+          </div>
+        </div>
+        <p class="notice" id="inbox-notice" role="status" aria-live="polite"></p>
+        <div class="inquiry-list" id="inquiry-list"></div>
+      </section>
+    </main>
+    <script>
+      const loginPanel = document.querySelector("#login-panel");
+      const loginForm = document.querySelector("#login-form");
+      const loginNotice = document.querySelector("#login-notice");
+      const inbox = document.querySelector("#inbox");
+      const inboxNotice = document.querySelector("#inbox-notice");
+      const inquiryList = document.querySelector("#inquiry-list");
+
+      async function requestJson(url, options = {}) {
+        const response = await fetch(url, {
+          ...options,
+          headers: { "Content-Type": "application/json", ...options.headers },
+          credentials: "same-origin"
+        });
+        const text = await response.text();
+        let result;
+        try {
+          result = JSON.parse(text);
+        } catch {
+          throw new Error("The server returned an unreadable response. Check your deployment setup.");
+        }
+        if (!response.ok) throw new Error(result.error || "The request could not be completed.");
+        return result;
+      }
+
+      function addText(parent, tag, className, value) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = value || "";
+        parent.append(element);
+        return element;
+      }
+
+      function renderInquiries(inquiries) {
+        inquiryList.replaceChildren();
+        document.querySelector("#inquiry-count").textContent = `(${inquiries.length})`;
+        if (!inquiries.length) {
+          addText(inquiryList, "p", "empty-state", "No inquiries yet. New contact form messages will appear here.");
+          return;
+        }
+
+        inquiries.forEach((inquiry) => {
+          const card = addText(inquiryList, "article", "inquiry", "");
+          const top = addText(card, "div", "inquiry-top", "");
+          const person = addText(top, "div", "", "");
+          addText(person, "h3", "", inquiry.name);
+          const email = addText(person, "div", "inquiry-meta", "");
+          const emailLink = addText(email, "a", "", inquiry.email);
+          emailLink.href = `mailto:${encodeURIComponent(inquiry.email)}`;
+          if (inquiry.business) addText(person, "div", "inquiry-meta", inquiry.business);
+          addText(top, "time", "inquiry-date", new Date(inquiry.created_at).toLocaleString());
+          if (inquiry.service) addText(card, "div", "inquiry-meta", inquiry.service);
+          addText(card, "p", "inquiry-message", inquiry.message);
+
+          const bottom = addText(card, "div", "inquiry-bottom", "");
+          const label = addText(bottom, "label", "", "Status");
+          const select = document.createElement("select");
+          select.setAttribute("aria-label", `Status for ${inquiry.name}'s inquiry`);
+          [
+            ["new", "New"],
+            ["in_progress", "In progress"],
+            ["completed", "Completed"]
+          ].forEach(([value, name]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = name;
+            option.selected = inquiry.status === value;
+            select.append(option);
+          });
+          label.append(select);
+          const save = addText(bottom, "button", "button secondary", "Save status");
+          save.type = "button";
+          save.addEventListener("click", async () => {
+            save.disabled = true;
+            inboxNotice.classList.remove("error");
+            inboxNotice.textContent = "Updating inquiry...";
+            try {
+              await requestJson("/api/admin/inquiries", {
+                method: "PATCH",
+                body: JSON.stringify({ id: inquiry.id, status: select.value })
+              });
+              inquiry.status = select.value;
+              inboxNotice.textContent = "Inquiry status updated.";
+            } catch (error) {
+              inboxNotice.classList.add("error");
+              inboxNotice.textContent = error.message;
+            } finally {
+              save.disabled = false;
+            }
+          });
+        });
+      }
+
+      async function loadInquiries() {
+        inboxNotice.classList.remove("error");
+        inboxNotice.textContent = "Loading inquiries...";
+        try {
+          const result = await requestJson("/api/admin/inquiries");
+          loginPanel.hidden = true;
+          inbox.hidden = false;
+          renderInquiries(result.inquiries);
+          inboxNotice.textContent = "";
+        } catch (error) {
+          if (error.message.includes("sign in")) {
+            inbox.hidden = true;
+            loginPanel.hidden = false;
+            loginNotice.classList.add("error");
+            loginNotice.textContent = error.message;
+          } else if (inbox.hidden) {
+            loginNotice.classList.add("error");
+            loginNotice.textContent = error.message;
+          } else {
+            inboxNotice.classList.add("error");
+            inboxNotice.textContent = error.message;
+          }
+        }
+      }
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const button = loginForm.querySelector("button");
+        button.disabled = true;
+        loginNotice.classList.remove("error");
+        loginNotice.textContent = "Signing in...";
+        try {
+          await requestJson("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ password: new FormData(loginForm).get("password") })
+          });
+          loginForm.reset();
+          loginNotice.textContent = "";
+          await loadInquiries();
+        } catch (error) {
+          loginNotice.classList.add("error");
+          loginNotice.textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      document.querySelector("#refresh-inbox").addEventListener("click", loadInquiries);
+      document.querySelector("#sign-out").addEventListener("click", async () => {
+        try {
+          await requestJson("/api/auth/logout", { method: "POST", body: "{}" });
+          inbox.hidden = true;
+          loginPanel.hidden = false;
+          loginNotice.classList.remove("error");
+          loginNotice.textContent = "You have signed out.";
+        } catch (error) {
+          inboxNotice.classList.add("error");
+          inboxNotice.textContent = error.message;
+        }
+      });
+
+      loadInquiries().catch((error) => {
+        loginNotice.classList.add("error");
+        loginNotice.textContent = error.message;
+      });
+    </script>
+  </body>
+</html>
